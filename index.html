@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CareerPilot AI</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            🚀 CareerPilot AI
+
+        </div>
+
+        <nav>
+
+            <ul>
+
+                <li><a href="#">Home</a></li>
+
+                <li><a href="#">Features</a></li>
+
+                <li><a href="#">About</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <h1>
+
+            AI Resume Analyzer
+            & ATS Checker
+
+        </h1>
+
+        <p>
+
+            Upload your resume and receive an
+            AI-powered analysis including ATS score,
+            resume quality, interview readiness,
+            missing keywords and improvement suggestions.
+
+        </p>
+
+    </section>
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <h2 id="overallScore">
+
+                0%
+
+            </h2>
+
+            <p>
+
+                Resume Score
+
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2 id="atsScore">
+
+                0%
+
+            </h2>
+
+            <p>
+
+                ATS Score
+
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2 id="interviewScore">
+
+                0%
+
+            </h2>
+
+            <p>
+
+                Interview Ready
+
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2 id="resumeLevel">
+
+                --
+
+            </h2>
+
+            <p>
+
+                Resume Level
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= UPLOAD ================= -->
+
+    <section class="card">
+
+        <h2>
+
+            Upload Resume
+
+        </h2>
+
+        <input
+            type="file"
+            id="resume"
+            accept=".pdf">
+
+        <p id="fileName">
+
+            No file selected
+
+        </p>
+
+        <label>
+
+            Target Job Role
+
+        </label>
+
+        <input
+            type="text"
+            id="role"
+            placeholder="Frontend Developer">
+
+        <button
+            id="analyzeBtn">
+
+            Analyze Resume
+
+        </button>
+
+        <!-- Loading -->
+
+        <div
+            id="loading"
+            class="hidden">
+
+            <div class="loader"></div>
+
+            <p>
+
+                Analyzing Resume...
+
+            </p>
+
+        </div>
+
+        <!-- Error -->
+
+        <div
+            id="errorBox"
+            class="hidden">
+
+            Please upload a resume.
+
+        </div>
+
+    </section>
+
+    <!-- ================= RESUME DETAILS ================= -->
+
+    <section class="card">
+
+        <h2>
+
+            Resume Details
+
+        </h2>
+
+        <p>
+
+            <strong>File Name :</strong>
+
+            <span id="resumeName">
+
+                --
+
+            </span>
+
+        </p>
+
+        <p>
+
+            <strong>File Size :</strong>
+
+            <span id="resumeSize">
+
+                --
+
+            </span>
+
+        </p>
+
+        <p>
+
+            <strong>File Type :</strong>
+
+            <span id="resumeType">
+
+                PDF
+
+            </span>
+
+        </p>
+
+    </section>
+
+    <!-- ================= AI STATUS ================= -->
+
+    <section class="card">
+
+        <h2>
+
+            AI Status
+
+        </h2>
+
+        <p id="aiStatus">
+
+            Waiting for Resume...
+
+        </p>
+
+    </section>
+        <!-- ================= RESULT SECTION ================= -->
+
+    <main id="resultSection" class="hidden">
+
+        <!-- Resume Summary -->
+
+        <section class="card">
+
+            <h2>
+
+                Resume Summary
+
+            </h2>
+
+            <p id="summary">
+
+                Your AI generated summary will appear here.
+
+            </p>
+
+        </section>
+
+        <!-- Dashboard -->
+
+        <section class="score-section">
+
+            <div class="score-card">
+
+                <h3>
+
+                    Resume Score
+
+                </h3>
+
+                <h2 id="resumeScore">
+
+                    0
+
+                </h2>
+
+            </div>
+
+            <div class="score-card">
+
+                <h3>
+
+                    ATS Score
+
+                </h3>
+
+                <h2 id="atsResult">
+
+                    0
+
+                </h2>
+
+            </div>
+
+            <div class="score-card">
+
+                <h3>
+
+                    Interview Readiness
+
+                </h3>
+
+                <h2 id="interviewResult">
+
+                    0
+
+                </h2>
+
+            </div>
+
+            <div class="score-card">
+
+                <h3>
+
+                    Resume Level
+
+                </h3>
+
+                <h2 id="level">
+
+                    --
+
+                </h2>
+
+            </div>
+
+        </section>
+
+        <!-- Skills -->
+
+        <section class="card">
+
+            <h2>
+
+                Extracted Skills
+
+            </h2>
+
+            <div id="skillsContainer">
+
+            </div>
+
+        </section>
+
+        <!-- Strengths -->
+
+        <section class="card">
+
+            <h2>
+
+                Strengths
+
+            </h2>
+
+            <ul id="strengths">
+
+            </ul>
+
+        </section>
+
+        <!-- Missing Keywords -->
+
+        <section class="card">
+
+            <h2>
+
+                Missing Keywords
+
+            </h2>
+
+            <div id="keywordsContainer">
+
+            </div>
+
+        </section>
+
+        <!-- Suggestions -->
+
+        <section class="card">
+
+            <h2>
+
+                AI Suggestions
+
+            </h2>
+
+            <ul id="suggestions">
+
+            </ul>
+
+        </section>
+
+        <!-- Recommendation -->
+
+        <section class="card">
+
+            <h2>
+
+                AI Recommendation
+
+            </h2>
+
+            <p id="recommendation">
+
+                AI recommendation will appear here.
+
+            </p>
+
+        </section>        <!-- Resume vs Job Description -->
+
+        <section class="card">
+
+            <h2>
+
+                Resume vs Job Description
+
+            </h2>
+
+            <textarea
+                id="jobDescription"
+                placeholder="Paste Job Description Here..."></textarea>
+
+            <button id="compareBtn">
+
+                Compare Resume
+
+            </button>
+
+        </section>
+
+        <!-- Matched Skills -->
+
+        <section class="card">
+
+            <h2>
+
+                Matched Skills
+
+            </h2>
+
+            <div id="matchedSkills">
+
+            </div>
+
+        </section>
+
+        <!-- Missing Skills -->
+
+        <section class="card">
+
+            <h2>
+
+                Missing Skills
+
+            </h2>
+
+            <div id="missingSkills">
+
+            </div>
+
+        </section>
+
+        <!-- Analysis History -->
+
+        <section class="card">
+
+            <h2>
+
+                Previous Analysis
+
+            </h2>
+
+            <div id="history">
+
+                No analysis yet.
+
+            </div>
+
+        </section>
+
+        <!-- Action Buttons -->
+
+        <section class="card action-buttons">
+
+            <button id="downloadBtn">
+
+                Download Report
+
+            </button>
+
+            <button id="resetBtn">
+
+                Reset
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>
+
+            🚀 CareerPilot AI
+
+        </h3>
+
+        <p>
+
+            AI Powered Resume Analyzer & ATS Checker
+
+        </p>
+
+        <small>
+
+            Built using HTML • CSS • JavaScript
+
+        </small>
+
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script src="config.js"></script>
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
